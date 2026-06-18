@@ -1,0 +1,112 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Para Lizbeth</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #fdf2f2;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        svg {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 20px;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ff4d6d;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #c9184a;
+        }
+        /* Ocultar el reproductor de audio */
+        #audioPlayer {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <svg viewBox="0 0 100 100">
+        <!-- Corazón -->
+        <path d="M50 85 C 20 60, 5 40, 25 25 C 35 15, 50 25, 50 35 C 50 25, 65 15, 75 25 C 95 40, 80 60, 50 85 Z" fill="#ff4d6d"/>
+        <!-- Llave -->
+        <path d="M50 40 L 50 60 M45 60 L 55 60 M50 65 A 5 5 0 1 0 50 55 A 5 5 0 1 0 50 65" stroke="white" stroke-width="2" fill="none"/>
+    </svg>
+    <h2>Escribe el nombre más importante para tu esposo:</h2>
+    <input type="text" id="nameInput" placeholder="Nombre...">
+    <button onclick="checkName()">Enviar</button>
+    <div id="result"></div>
+</div>
+
+<!-- Reproductor de audio oculto -->
+<audio id="audioPlayer">
+    <source src="Invierno_final.mp3" type="audio/mpeg">
+    Tu navegador no soporta el elemento de audio.
+</audio>
+
+<script>
+    function checkName() {
+        const input = document.getElementById('nameInput').value.trim().toLowerCase();
+        const result = document.getElementById('result');
+        const audio = document.getElementById('audioPlayer');
+        
+        if (input === 'lizbeth') {
+            result.innerHTML = "¡Hola Lizbeth, mi amor! Esta canción es para ti 💕";
+            
+            // Reiniciar el audio si ya estaba sonando
+            audio.currentTime = 0;
+            
+            // Intentar reproducir el audio
+            audio.play().catch(function(error) {
+                // Si falla la reproducción automática, mostrar mensaje
+                console.log("Error al reproducir:", error);
+                result.innerHTML = "¡Hola Lizbeth, mi amor! Haz clic en la página para reproducir la canción 💕";
+                
+                // Intentar reproducir al hacer clic en cualquier parte
+                document.body.onclick = function() {
+                    audio.play();
+                    document.body.onclick = null; // Solo una vez
+                };
+            });
+        } else {
+            result.innerHTML = "Inténtalo de nuevo...";
+            // Pausar el audio si estaba sonando
+            audio.pause();
+            audio.currentTime = 0;
+        }
+    }
+</script>
+
+</body>
+</html>
